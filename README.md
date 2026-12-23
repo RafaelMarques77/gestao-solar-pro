@@ -1,1 +1,0 @@
-# gestao-solar-pro
