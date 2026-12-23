@@ -1,0 +1,33 @@
+GESTÃO SOLAR PRO — PROTÓTIPO v5
+
+NOVA FUNÇÃO: IMPORTAÇÃO E CONCILIAÇÃO DE FATURA ENERGISA
+- Selecionar o cliente e carregar o PDF original da Energisa.
+- Leitura local do PDF no navegador com PDF.js.
+- Extração inicial do saldo acumulado, consumo em kWh, créditos de energia injetada/compensada, competência, vencimento, UC (quando disponível) e total da fatura.
+- Prévia para conferência antes de aplicar.
+- Ao confirmar, atualiza o saldo oficial do cliente e grava dados reais da fatura no extrato mensal.
+- Mantém separado o saldo confirmado da Energisa e a projeção baseada na geração diária.
+
+LAYOUT DE REFERÊNCIA
+O parser inicial foi ajustado com base em uma fatura Energisa Minas Rio de duas páginas, com saldo acumulado na página 2 e linhas “Energia Atv Injetada GDII” na página 1. Outros modelos e PDFs escaneados podem exigir ajustes/OCR.
+
+CUIDADOS
+- Confira os campos extraídos antes de confirmar.
+- Se a UC identificada não corresponder à UC cadastrada, não aplique sem verificar.
+- PDF escaneado como imagem pode não conter texto selecionável e não é lido nesta versão.
+- A leitura é feita no navegador; o PDF não é enviado a servidor.
+- PDF.js é carregado do CDN do cdnjs; a primeira leitura exige conexão. O service worker pode armazenar os recursos depois do primeiro acesso.
+- A importação atualiza o saldo oficial conforme “Saldo Acumulado”; não tenta deduzir o saldo somente a partir da geração estimada.
+
+OUTROS RECURSOS
+- Cadastro de usinas e clientes.
+- Geração diária e rateio proporcional.
+- Extrato mensal por cliente.
+- Desconto individual por contrato.
+- Backup/restauração.
+- PWA responsivo e cache offline básico.
+
+LIMITAÇÕES
+- PWA, não app nativo; precisa ser publicado em HTTPS para instalar na tela inicial do iPhone.
+- Dados locais neste navegador/dispositivo, sem sincronização em nuvem.
+- Ainda não gera PDF final, Pix ou envia WhatsApp.
