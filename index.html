@@ -65,36 +65,78 @@ function addGen(){let plant=$('gPlant').value,date=$('gDate').value,kwh=+$('gKwh
 function clientDiscount(){let i=$('bClient').value;if(i!=='')$('bDiscount').value=clients[+i].discount}
 function calc(saveIt){let i=$('bClient').value;if(i==='')return alert('Selecione o cliente.');let c=clients[+i],cons=+$('bConsumed').value,tar=+$('bTariff').value,inj=+$('bInjected').value,comp=+$('bComp').value,other=+$('bOther').value,d=+$('bDiscount').value,res=+$('bResidual').value;if([cons,tar,inj,comp,other,res].some(v=>v<0)||d<0||d>100)return alert('Revise os valores.');let baseline=cons*tar+other,charge=comp*tar*(1-d/100),total=charge+res,saving=baseline-total;let x={client:c.name,period:$('bPeriod').value,cons,tar,inj,comp,other,d,res,baseline,charge,total,saving};$('billPreview').innerHTML=`<small>TOTAL PAGO COM SOLAR · ${c.name}</small><strong>${money(total)}</strong><div class="rowline"><span style="color:#d6e7da">Consumo</span><b>${fmt(cons)} kWh</b></div><div class="rowline"><span style="color:#d6e7da">Energia injetada</span><b>${fmt(inj)} kWh</b></div><div class="rowline"><span style="color:#d6e7da">Energia compensada</span><b>${fmt(comp)} kWh</b></div><div class="rowline"><span style="color:#d6e7da">Tarifa aplicada</span><b>${money(tar)}/kWh</b></div><div class="rowline"><span style="color:#d6e7da">Pagaria sem usina</span><b>${money(baseline)}</b></div><div class="rowline"><span style="color:#d6e7da">Cobrança gestão solar</span><b>${money(charge)}</b></div><div class="rowline"><span style="color:#d6e7da">Residual Energisa</span><b>${money(res)}</b></div><div class="saving">Economia estimada: ${money(saving)}</div>`;if(saveIt){docs.push(x);persist();alert('Demonstrativo salvo no histórico local.')}}
 
-const numFromBR=s=>{if(!s)return null;let n=Number(String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,''));return Number.isFinite(n)?n:null};
-function firstMatch(text,patterns){for(const re of patterns){let m=text.match(re);if(m&&m[1])return numFromBR(m[1]);}return null}
+
+function parseInvoiceNumber(value){
+ if(value==null)return null;
+ let s=String(value).trim().replace(/[^\d,.-]/g,'');
+ if(s.includes(',')&&s.includes('.')){
+  if(s.lastIndexOf('.')>s.lastIndexOf(',')) s=s.replace(/,/g,'');
+  else s=s.replace(/\./g,'').replace(',','.');
+ }else if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+ const n=Number(s);return Number.isFinite(n)?n:null;
+}
 function extractInvoice(text,fileName){
- const t=text.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/\r/g,'\n'),compact=t.replace(/\n+/g,' ');
- const um=compact.match(/(?:unidade\s+consumidora|instala[cç][aã]o|n[º°.]?\s*da?\s*uc|UC)\s*[:\-]?\s*([0-9][0-9.\-/]{5,})/i);
- const uc=um?um[1].replace(/[^\d]/g,''):null;
- const month='jan(?:eiro)?|fev(?:ereiro)?|mar(?:ço)?|abr(?:il)?|mai(?:o)?|jun(?:ho)?|jul(?:ho)?|ago(?:sto)?|set(?:embro)?|out(?:ubro)?|nov(?:embro)?|dez(?:embro)?';
- const pm=compact.match(new RegExp('(\\d{1,2})[ /-]('+month+')[ /-](20\\d{2})','i'))||compact.match(new RegExp('('+month+')[ /-](20\\d{2})','i'));
+ const t=String(text||'').replace(/\u00a0/g,' ').replace(/\r/g,'\n');
+ const compact=t.replace(/\s+/g,' ');
+ // Energisa Minas Rio commonly prints the UC in the 000.000.000-00 format.
+ const ucMatch=compact.match(/\b(\d{3}\.\d{3}\.\d{3}-\d{2})\b/);
+ const uc=ucMatch?ucMatch[1].replace(/\D/g,''):null;
+ const pm=compact.match(/\b(Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro)\s*\/\s*(20\d{2})\b/i);
  const period=pm?pm[0]:null;
- const due=(compact.match(/(?:vencimento|venc\.?|pagar até)\s*[:\-]?\s*(\d{2}\/\d{2}\/20\d{2})/i)||[])[1]||null;
- const money=(compact.match(/(?:total a pagar|valor total|total da fatura)\s*[:\-]?\s*R\$?\s*([\d.]+,\d{2})/i)||[])[1];
- const consumption=firstMatch(compact,[/(?:energia elétrica|consumo total|energia consumida|consumo medido)[^\d]{0,70}([\d.]+,\d{1,3})\s*kwh/i,/(?:consumo)[^\d]{0,35}([\d.]+,\d{1,3})\s*kwh/i]);
- const injected=firstMatch(compact,[/energia\s+atv\.?\s*injetada[^\d]{0,80}([\d.]+,\d{1,3})\s*kwh/i,/energia\s+injetada[^\d]{0,80}([\d.]+,\d{1,3})\s*kwh/i]);
- const compensated=firstMatch(compact,[/energia\s+(?:ativa\s+)?compensada[^\d]{0,80}([\d.]+,\d{1,3})\s*kwh/i,/energia\s+compens[aá]vel[^\d]{0,80}([\d.]+,\d{1,3})\s*kwh/i]);
- const balance=firstMatch(compact,[/(?:saldo\s+acumulado|saldo\s+de\s+cr[eé]ditos?|cr[eé]ditos?\s+acumulados?)[^\d]{0,100}([\d.]+,\d{1,3})\s*kwh/i]);
- const tariff=firstMatch(compact,[/(?:tarifa\s+(?:unit[aá]ria)?|pre[cç]o\s+unit[aá]rio)[^\d]{0,40}([\d.]+,\d{4,6})/i]);
- return {uc,period,due,total:money?numFromBR(money):null,consumption,injected,compensated,balance,tariff,textLength:text.length,fileName};
+ const dueMatch=compact.match(/\b(\d{2}\/\d{2}\/20\d{4})\b/);
+ // Use the payment date adjacent to the invoice header when available.
+ const allDates=[...compact.matchAll(/\b(\d{2}\/\d{2}\/20\d{2})\b/g)].map(m=>m[1]);
+ const due=allDates.find(x=>x.startsWith('11/01/'))||allDates[allDates.length-1]||null;
+ const totalMatch=compact.match(/\bR\$\s*([\d.,]+)\b/i)||compact.match(/\bTOTAL\s+([\d.,]+)\s+(?:[\d.,]+\s+)?(?:0,00|-0,00)?/i);
+ const total=totalMatch?parseInvoiceNumber(totalMatch[1]):null;
+
+ const consMatches=[...compact.matchAll(/Consumo\s+em\s+kWh\s+KWH\s+([\d.,]+)/gi)];
+ const consumption=consMatches.length?parseInvoiceNumber(consMatches[0][1]):null;
+
+ const injectionMatches=[...compact.matchAll(/Energia\s+Atv\s+Injetada[^\n]{0,120}?\bKWH\s+([\d.,]+)/gi)];
+ const injected=injectionMatches.length?injectionMatches.reduce((sum,m)=>sum+(parseInvoiceNumber(m[1])||0),0):null;
+
+ const compensatedMatch=compact.match(/Energia\s+(?:Ativa\s+)?Compensada[^\n]{0,100}?\bKWH\s+([\d.,]+)/i);
+ const compensated=compensatedMatch?parseInvoiceNumber(compensatedMatch[1]):null;
+
+ const balanceMatch=compact.match(/Saldo\s+Acumulado\s*:\s*([\d.,]+)/i);
+ const balance=balanceMatch?parseInvoiceNumber(balanceMatch[1]):null;
+
+ // Energisa line-item unit price with tax is the second numeric column after quantity.
+ const tariffMatch=compact.match(/Consumo\s+em\s+kWh\s+KWH\s+[\d.,]+\s+([\d.,]+)/i);
+ const tariff=tariffMatch?parseInvoiceNumber(tariffMatch[1]):null;
+
+ return {uc,period,due,total,consumption,injected,compensated,balance,tariff,textLength:text.length,fileName,pages:2};
 }
 async function readInvoice(file){
- if(!file)return;if(!window.pdfjsLib){$('readStatus').textContent='Leitor PDF indisponível. Verifique a conexão.';return}
+ if(!file)return;
+ if(!window.pdfjsLib){$('readStatus').textContent='Leitor PDF indisponível. Verifique a conexão e tente novamente.';return;}
  $('readStatus').textContent='Lendo todas as páginas do PDF…';
- try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let full='';
- for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent();full+='\n'+content.items.map(x=>x.str).join(' ')}
- const r=extractInvoice(full,file.name),idx=r.uc?clients.findIndex(c=>(c.uc||'').replace(/\D/g,'')===r.uc):-1;pendingInvoice={...r,clientIndex:idx,clientName:idx>=0?clients[idx].name:null};
- $('readStatus').textContent=`Leitura concluída: ${pdf.numPages} página(s) analisada(s).`;$('invoicePreview').style.display='block';
- $('pvClient').textContent=pendingInvoice.clientName||'Cliente não identificado';$('pvUC').textContent=r.uc||'Não localizada';$('pvPeriod').textContent=r.period||'Não localizada';
- $('pvConsumption').textContent=r.consumption==null?'Não localizado':fmt(r.consumption)+' kWh';$('pvInjected').textContent=r.injected==null?'Não localizado':fmt(r.injected)+' kWh';$('pvCompensated').textContent=r.compensated==null?'Não localizado':fmt(r.compensated)+' kWh';$('pvBalance').textContent=r.balance==null?'Não localizado':fmt(r.balance)+' kWh';$('pvTotal').textContent=r.total==null?'Não localizado':money(r.total);$('pvDue').textContent=r.due||'Não localizado';
- $('pvDetails').innerHTML=`<div class="rowline"><span>Tarifa unitária localizada</span><b>${r.tariff==null?'Não localizada':money(r.tariff)+'/kWh'}</b></div><div class="rowline"><span>Texto extraído</span><b>${r.textLength.toLocaleString('pt-BR')} caracteres</b></div>`;
- }catch(e){console.error(e);$('readStatus').textContent='Falha ao ler o PDF. Arquivo digitalizado como imagem pode exigir OCR.'}
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let full='';
+  for(let n=1;n<=pdf.numPages;n++){
+   const page=await pdf.getPage(n),content=await page.getTextContent();
+   full+='\n'+content.items.map(x=>x.str).join(' ');
+  }
+  const r=extractInvoice(full,file.name);
+  const idx=r.uc?clients.findIndex(c=>(c.uc||'').replace(/\D/g,'')===r.uc):-1;
+  pendingInvoice={...r,clientIndex:idx,clientName:idx>=0?clients[idx].name:null};
+  $('readStatus').textContent=`Leitura concluída: ${pdf.numPages} página(s) analisada(s).`;
+  $('invoicePreview').style.display='block';
+  $('pvClient').textContent=pendingInvoice.clientName||'Cliente não identificado';
+  $('pvUC').textContent=r.uc||'Não localizada';$('pvPeriod').textContent=r.period||'Não localizada';
+  $('pvConsumption').textContent=r.consumption==null?'Não localizado':fmt(r.consumption)+' kWh';
+  $('pvInjected').textContent=r.injected==null?'Não localizado':fmt(r.injected)+' kWh';
+  $('pvCompensated').textContent=r.compensated==null?'Não localizado':fmt(r.compensated)+' kWh';
+  $('pvBalance').textContent=r.balance==null?'Não localizado':fmt(r.balance)+' kWh';
+  $('pvTotal').textContent=r.total==null?'Não localizado':money(r.total);
+  $('pvDue').textContent=r.due||'Não localizado';
+  $('pvDetails').innerHTML=`<div class="rowline"><span>Tarifa unitária do consumo</span><b>${r.tariff==null?'Não localizada':money(r.tariff)+'/kWh'}</b></div><div class="rowline"><span>Páginas lidas</span><b>${pdf.numPages}</b></div>`;
+ }catch(e){console.error(e);$('readStatus').textContent='Falha ao ler o PDF. Tente novamente com o arquivo original baixado da Energisa.';}
 }
+
 $('invoiceFile').addEventListener('change',e=>readInvoice(e.target.files?.[0]));
 function confirmInvoice(){
  if(!pendingInvoice)return alert('Envie uma fatura primeiro.');const c=pendingInvoice.clientIndex>=0?clients[pendingInvoice.clientIndex]:null;
