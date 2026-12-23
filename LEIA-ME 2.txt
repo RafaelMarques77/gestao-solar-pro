@@ -1,0 +1,17 @@
+GESTÃO SOLAR PRO — VERSÃO 8
+IDENTIDADE HYBRID · PREMIUM + GAMIFICAÇÃO MODERADA
+
+Direção visual aprovada:
+- Base premium, limpa e profissional.
+- Verde profundo como cor principal.
+- Fundo claro e neutro para leitura confortável.
+- Amarelo e laranja apenas como acentos da identidade solar.
+- Gamificação discreta: progresso da operação, etapas e prioridades de hoje.
+- Sem excesso de medalhas, pontuações ou elementos infantis.
+- Cartões, atalhos e navegação com hierarquia visual mais clara.
+- Preserva a estrutura funcional e os recursos da V7/V6.
+- Cache atualizado para V8.
+
+Os indicadores de progresso representam organização dos cadastros e rotina operacional, não desempenho financeiro ou técnico da usina.
+Os dados permanecem no armazenamento local deste dispositivo.
+Para publicar, substitua os arquivos publicados pelos deste pacote e mantenha os ícones.

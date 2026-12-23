@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#124B36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gestão Solar Pro">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Gestão Solar Pro</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--green:#124B36;--green2:#247A4B;--yellow:#FFD447;--orange:#FF8A34;--mint:#DDF3D9;--bg:#FFF9EF;--ink:#193528;--muted:#6E786E;--line:#EDE2CF;--white:#fff;--amber:#FFF0C2}
+*{box-sizing:border-box}.hidden{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{background:var(--green);color:white;padding:20px 17px 18px;border-radius:0 0 22px 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:var(--yellow);color:var(--green);display:grid;place-items:center;font-size:24px}h1{font-size:19px;margin:0}header p{margin:4px 0 0;color:#c9dfd1;font-size:12px}.hero{font-size:22px;font-weight:750;margin:20px 0 15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#286448;padding:11px;border-radius:13px}.stat small{display:block;color:#d5e6d9;font-size:11px}.stat b{display:block;font-size:20px;margin-top:5px}
+main{padding:15px;max-width:760px;margin:auto}.tabs{display:flex;gap:6px;background:#e8eee9;padding:5px;border-radius:12px;margin-bottom:15px}.tabs button{flex:1;border:0;background:transparent;padding:10px 3px;border-radius:9px;color:#53645a;font-weight:650;font-size:12px}.tabs button.active{background:white;color:var(--green);box-shadow:0 1px 4px #0001}
+h2{font-size:18px;margin:8px 0 5px}.muted{color:var(--muted);font-size:13px;line-height:1.45}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0;box-shadow:0 2px 8px #173b2910}
+label{display:block;font-size:12px;color:#53645a;font-weight:650;margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #ccd9d0;border-radius:10px;padding:11px;font-size:15px;background:#fff;color:var(--ink)}textarea{border:1px solid #ccd9d0;border-radius:10px;padding:11px;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;resize:vertical}input[type=file]{padding:9px;font-size:13px}button.primary{width:100%;border:0;background:linear-gradient(100deg,var(--green2),var(--orange));color:white;border-radius:11px;padding:13px;font-size:15px;font-weight:700;margin-top:13px}button.secondary{border:1px solid var(--line);background:white;color:var(--green);border-radius:10px;padding:9px 11px;font-weight:650;font-size:12px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{font-size:11px;background:#FFE2C7;color:#934514;border-radius:20px;padding:5px 8px;font-weight:700;white-space:nowrap}.empty{text-align:center;padding:22px;color:var(--muted)}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.item small{color:var(--muted);line-height:1.5}
+.result{background:linear-gradient(145deg,#124B36,#1E6846 72%,#247A4B);color:white;border-radius:15px;padding:15px;margin-top:13px}.result .muted{color:#c9dfd1}.result .big{font-size:26px;font-weight:750;margin:5px 0 13px}.line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff25}.line:last-child{border:0}.notice{background:var(--amber);padding:12px;border-radius:11px;font-size:12px;line-height:1.5;margin-top:12px}.good{background:var(--mint);padding:11px;border-radius:10px;font-size:12px;line-height:1.4;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:4}nav button{border:0;background:none;color:#627168;font-size:10px;font-weight:650;display:grid;gap:3px;justify-items:center;min-width:55px}nav button span{font-size:19px}nav button.active{color:var(--green)}.foot{text-align:center;color:#87948b;font-size:11px;margin:20px 0}
+
+/* V7 — interface mais leve, acolhedora e orientada a ações */
+:root{--bg:#f4f7f2;--line:#e5ece4;--ink:#173d2d;--muted:#75847a}
+body{background:var(--bg);font-size:15px;padding-bottom:96px}
+header{padding:18px 18px 22px;border-radius:0 0 28px 28px;background:linear-gradient(145deg,#0d422f,#176044 72%,#24794e)}
+header .hero{display:none}
+header .stats{display:none}
+.brand{gap:12px}
+.logo{width:46px;height:46px;border-radius:16px;box-shadow:0 5px 15px #082d1e35}
+main{padding:16px 15px 24px;max-width:680px}
+.card{border:1px solid #e7eee6;border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #173b2908}
+h2{font-size:22px;letter-spacing:-.45px}
+h3{font-size:17px;margin:4px 0 0;letter-spacing:-.25px}
+p.muted{font-size:13px}
+button.primary{background:linear-gradient(105deg,#176b47,#26905b);border-radius:14px;padding:15px;box-shadow:0 6px 14px #176b4720}
+button.secondary{border-color:#dce8de;border-radius:12px;padding:11px 14px}
+input,select,textarea{border-color:#dce7dd;border-radius:13px;padding:13px;background:#fbfdfb}
+label{font-size:12px;margin-top:14px}
+.item{padding:13px 0}
+.result{border-radius:20px;background:linear-gradient(145deg,#10452f,#1c754b)}
+.notice{border-radius:14px;background:#fff3d4}
+.good{border-radius:14px;background:#e3f4e7}
+nav{padding:9px 5px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e7eee8;background:#fffffff2;box-shadow:0 -7px 22px #173b2909}
+nav button{font-size:10px;min-width:58px;gap:4px;padding:4px 2px}
+nav button span{font-size:21px}
+nav button.active{color:#19764b}
+nav button.active span{background:#e4f4e8;border-radius:12px;padding:3px 12px}
+.welcome-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 2px 15px}
+.welcome-row h2{margin:6px 0 5px;max-width:280px}
+.welcome-row .muted{margin:0;max-width:300px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#799084}
+.sun-bubble{width:62px;height:62px;flex:0 0 62px;border-radius:21px;background:#ffdc58;color:#155237;display:grid;place-items:center;font-size:35px;box-shadow:0 8px 20px #e2b82b35}
+.journey-card{background:linear-gradient(135deg,#124b36,#1b6b49);border-radius:22px;padding:18px;color:white;box-shadow:0 9px 22px #124b3620;margin:5px 0 16px}
+.journey-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.eyebrow.light{color:#b8d7c4}
+.journey-card h3{font-size:19px;margin-top:5px}
+.level-chip{background:#ffdc58;color:#16472f;font-size:9px;font-weight:900;letter-spacing:.5px;border-radius:30px;padding:7px 10px;white-space:nowrap}
+.progress-track{height:9px;border-radius:20px;background:#ffffff2b;margin:17px 0 9px;overflow:hidden}
+.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#ffda4e,#ff963e);transition:width .35s ease}
+.journey-bottom{display:flex;justify-content:space-between;gap:10px;color:#d6e9dc;font-size:11px}
+.journey-bottom b{color:#fff;font-size:13px}
+.quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 22px}
+.mini-stat{background:white;border:1px solid #e7eee6;border-radius:17px;padding:12px 9px;display:flex;align-items:center;gap:8px;min-width:0;box-shadow:0 4px 12px #173b2906}
+.mini-icon{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;font-size:17px}
+.mini-icon.green{background:#e4f4e8}.mini-icon.yellow{background:#fff5cf}.mini-icon.orange{background:#ffeadb}
+.mini-stat b{display:block;font-size:17px;line-height:1.15;color:#173d2d}
+.mini-stat span{display:block;font-size:10px;color:#7b897f;margin-top:3px;white-space:nowrap}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px}
+.section-heading h3{font-size:18px}
+.sparkle{color:#f2a13b;font-size:22px}
+.mission-list{display:grid;gap:9px}
+.mission-card{display:flex;align-items:center;gap:11px;background:white;border:1px solid #e7eee6;border-radius:17px;padding:12px;box-shadow:0 4px 12px #173b2906}
+.mission-icon{width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:#f0f6ef;display:grid;place-items:center;font-size:20px}
+.mission-copy{flex:1;min-width:0}
+.mission-copy b{display:block;font-size:13px;color:#173d2d}
+.mission-copy span{display:block;font-size:11px;color:#7b897f;margin-top:3px;line-height:1.35}
+.mission-action{border:0;background:#e8f5eb;color:#176b47;border-radius:11px;padding:9px 11px;font-size:11px;font-weight:800}
+.mission-card.done{border-color:#cfe8d5;background:#fbfefb}
+.mission-card.done .mission-icon{background:#dff2e4}
+.mission-card.done .mission-action{background:#dff2e4;color:#236b3e}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.action-tile{border:1px solid #e5ece4;background:white;border-radius:18px;padding:15px;text-align:left;display:grid;gap:5px;box-shadow:0 4px 12px #173b2906}
+.action-tile span{font-size:23px;margin-bottom:3px}
+.action-tile b{font-size:13px;color:#173d2d}
+.action-tile small{font-size:10px;color:#7b897f}
+.backup-card{margin-top:17px}
+.backup-icon{font-size:25px}
+.backup-card p{margin:5px 0 10px}
+@media(max-width:370px){.mini-stat{display:block;text-align:center}.mini-icon{margin:0 auto 6px}.mini-stat span{white-space:normal}.welcome-row h2{font-size:19px}}
+
+/* V8 — Hybrid: premium first, moderate gamification */
+:root{--green:#124B36;--green2:#247A4B;--yellow:#FFD447;--orange:#FF8A34;--bg:#F7F8F3;--ink:#173D2D;--muted:#748078;--line:#E5EAE2}
+body{background:linear-gradient(180deg,#f3f7f1 0,#f8f8f4 360px);color:var(--ink)}
+header{background:linear-gradient(135deg,#103f2e 0%,#15583d 65%,#1c6a47 100%);box-shadow:0 8px 24px #103f2e18}
+.logo{background:#ffdb54;color:#124b36}
+.journey-card{background:linear-gradient(135deg,#123f2e 0%,#175c3e 100%);border:1px solid #ffffff12;box-shadow:0 10px 26px #123f2e18}
+.level-chip{background:#f7e7a6;color:#28513b;letter-spacing:.7px}
+.progress-fill{background:linear-gradient(90deg,#f4d65d,#f6a35b)}
+.mini-stat,.mission-card,.action-tile{box-shadow:0 5px 18px #193d2c08;border-color:#e8ede6}
+.mini-icon.green{background:#e8f2e9;color:#1b6743}
+.mini-icon.yellow{background:#fff5d8;color:#9b7416}
+.mini-icon.orange{background:#fff0e5;color:#b9682b}
+.mission-icon{background:#eef4ed;color:#236443}
+.mission-card.done{background:#fbfdf9;border-color:#d9e9dc}
+.mission-card.done .mission-icon{color:#28754a}
+.mission-action{background:#edf5ee;color:#1b6844}
+.action-tile{transition:transform .15s ease,box-shadow .15s ease}
+.action-tile:active,.mission-action:active{transform:scale(.98)}
+.action-tile span{filter:saturate(.86)}
+.section-heading .eyebrow{color:#7c8a7f}
+.backup-card{background:linear-gradient(145deg,#fff,#fbfcf8)}
+button.primary{background:linear-gradient(105deg,#1d704a,#2a8558);box-shadow:0 6px 16px #1b704a1c}
+nav button.active span{background:#eaf3eb;color:#155b3b}
+@media(prefers-reduced-motion:reduce){.progress-fill,.action-tile{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">☀</div><div><h1>Gestão Solar Pro</h1><p>Administração de energia solar</p></div></div>
+<div class="hero">Seu negócio de energia, sob controle.</div>
+<div class="stats"><div class="stat"><small>Clientes</small><b id="statClients">0</b></div><div class="stat"><small>Usinas</small><b id="statPlants">0</b></div><div class="stat"><small>Demonstrativos</small><b id="statStatements">0</b></div></div></header>
+<main>
+<section id="home">
+<div class="welcome-row">
+ <div><div class="eyebrow">SEU PAINEL DE OPERAÇÃO</div><h2>Sua energia, em movimento.</h2><p class="muted">Um passo de cada vez. Acompanhe sua operação sem complicação.</p></div>
+ <div class="sun-bubble">☀</div>
+</div>
+<div class="journey-card">
+ <div class="journey-top"><div><span class="eyebrow light">EVOLUÇÃO DA OPERAÇÃO</span><h3 id="journeyTitle">Preparando sua operação</h3></div><div class="level-chip" id="journeyLevel">ETAPA 1</div></div>
+ <div class="progress-track"><div id="journeyProgress" class="progress-fill" style="width:0%"></div></div>
+ <div class="journey-bottom"><span id="journeyCaption">Cadastre sua primeira usina e seus clientes.</span><b id="journeyPercent">0%</b></div>
+</div>
+<div class="quick-stats">
+ <div class="mini-stat"><div class="mini-icon green">♙</div><div><b id="homeClients">0</b><span>Clientes</span></div></div>
+ <div class="mini-stat"><div class="mini-icon yellow">☀</div><div><b id="homePlants">0</b><span>Usinas</span></div></div>
+ <div class="mini-stat"><div class="mini-icon orange">⚡</div><div><b id="homeMonthGeneration">0</b><span>kWh no mês</span></div></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">PRÓXIMOS PASSOS</span><h3>Prioridades de hoje</h3></div><span class="sparkle">✧</span></div>
+<div class="mission-list" id="missionList">
+ <div class="mission-card"><div class="mission-icon">⚡</div><div class="mission-copy"><b>Registrar a geração</b><span>Alimente o histórico da sua usina.</span></div><button class="mission-action" onclick="show('energy')">Abrir</button></div>
+ <div class="mission-card"><div class="mission-icon">📄</div><div class="mission-copy"><b>Importar uma fatura</b><span>Deixe o sistema ler os dados do cliente.</span></div><button class="mission-action" onclick="show('energy')">Abrir</button></div>
+ <div class="mission-card"><div class="mission-icon">👥</div><div class="mission-copy"><b>Completar os cadastros</b><span>Organize sua base de clientes.</span></div><button class="mission-action" onclick="show('clients')">Abrir</button></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">ATALHOS</span><h3>O que você quer fazer?</h3></div></div>
+<div class="action-grid">
+ <button class="action-tile" onclick="show('energy')"><span>⚡</span><b>Geração</b><small>Registrar energia</small></button>
+ <button class="action-tile" onclick="show('energy')"><span>📄</span><b>Faturas</b><small>Importar PDF</small></button>
+ <button class="action-tile" onclick="show('clients')"><span>👤</span><b>Clientes</b><small>Ver cadastros</small></button>
+ <button class="action-tile" onclick="show('calc')"><span>🧾</span><b>Demonstrativos</b><small>Calcular contas</small></button>
+</div>
+<div class="card backup-card"><div class="row"><div><b>Seus dados protegidos</b><p class="muted">Faça uma cópia de segurança dos cadastros e lançamentos.</p></div><span class="backup-icon">🛡️</span></div><button class="secondary" onclick="exportBackup()">Exportar backup</button><label>Restaurar backup</label><input type="file" id="backupFile" accept=".json,application/json" onchange="importBackup(event)"></div>
+<div class="foot">Gestão Solar Pro · Gestão clara. Energia em movimento.</div>
+</section>
+
+<section id="plants" class="hidden">
+<h2>Usinas</h2><p class="muted">Cadastre as unidades geradoras para relacionar os clientes à origem dos créditos.</p>
+<div class="card"><b>Nova usina</b>
+<label>Nome / identificação</label><input id="pName" placeholder="Ex.: Usina principal">
+<label>Localização</label><input id="pLocation" placeholder="Cidade / endereço">
+<label>Potência instalada (kWp)</label><input id="pPower" type="number" step="0.01" placeholder="Ex.: 50">
+<label>Geração média mensal (kWh)</label><input id="pGeneration" type="number" step="1" placeholder="Ex.: 5400">
+<button class="primary" onclick="addPlant()">Salvar usina</button></div>
+<div class="card"><b>Usinas cadastradas</b><div id="plantList" class="empty">Nenhuma usina cadastrada.</div></div>
+</section>
+
+<section id="clients" class="hidden">
+<h2>Clientes</h2><p class="muted">O desconto é individual por contrato. O padrão inicial é 20%, mas você pode alterar.</p>
+<div class="card"><b>Novo cliente</b>
+<label>Nome / empresa</label><input id="cName" placeholder="Nome do cliente">
+<label>CPF / CNPJ</label><input id="cDocument" placeholder="Opcional">
+<label>WhatsApp</label><input id="cPhone" placeholder="(32) 99999-9999" inputmode="tel">
+<label>Unidade consumidora (UC)</label><input id="cUc" placeholder="Número da instalação">
+<label>Endereço</label><input id="cAddress" placeholder="Endereço da unidade consumidora">
+<label>Classe tarifária</label><select id="cTariff"><option value="">Não informado</option><option>Residencial</option><option>Comercial</option><option>Rural</option><option>Industrial</option><option>Outra</option></select>
+<label>Usina responsável</label><select id="cPlant"><option value="">Não vinculada</option></select>
+<label>Percentual de alocação (%)</label><input id="cAllocation" type="number" min="0" max="100" step="0.1" placeholder="Ex.: 70">
+<label>Desconto contratado (%)</label><input id="cDiscount" type="number" min="0" max="100" step="0.1" value="20">
+<button class="primary" onclick="addClient()">Salvar cliente</button></div>
+<div class="card"><b>Clientes cadastrados</b><div id="clientList" class="empty">Nenhum cliente cadastrado.</div></div>
+</section>
+
+
+<section id="energy" class="hidden">
+
+<div class="card">
+  <div class="row"><b>Importar fatura Energisa</b><span class="pill">Leitura automática inicial</span></div>
+  <p class="muted">Envie o PDF. O sistema tenta localizar o cliente pela UC cadastrada e extrair competência, consumo, créditos compensados, saldo acumulado e valores da fatura. Só pede intervenção quando não consegue identificar algo com segurança.</p>
+  <label>Cliente (preenchido automaticamente pela UC; escolha manual se necessário)</label><select id="invoiceClient"></select>
+  <label>Fatura Energisa em PDF</label><input id="invoiceFile" type="file" accept="application/pdf" onchange="autoAnalyzeInvoice()">
+  <button class="primary" onclick="analyzeInvoice()">Ler fatura e conferir dados</button>
+  <div id="invoicePreview" class="empty">Nenhuma fatura analisada.</div>
+  <button class="primary" id="applyInvoiceBtn" style="display:none" onclick="applyInvoice()">Confirmar e atualizar saldo do cliente</button>
+  <div class="notice">A leitura é feita neste dispositivo. A confirmação continua necessária para evitar gravar dados incorretos. PDFs escaneados podem exigir OCR; quando não houver leitura confiável, o aplicativo sinaliza em vez de inventar valores.</div>
+</div>
+
+<h2>Energia da usina</h2>
+<p class="muted">Registre a geração diária e acompanhe a divisão proporcional por cliente, os créditos previstos e os saldos informados nas faturas da Energisa.</p>
+<div class="card">
+<div class="row"><b>Geração diária</b><span class="pill">Lançamento manual</span></div>
+<label>Usina</label><select id="gPlant"><option value="">Selecione a usina</option></select>
+<label>Data da geração</label><input id="gDate" type="date">
+<label>Energia gerada no dia (kWh)</label><input id="gKwh" type="number" min="0" step="0.01" placeholder="Ex.: 287">
+<button class="primary" onclick="addGeneration()">Registrar geração do dia</button>
+<label>Importar histórico de geração (CSV)</label>
+<input id="generationCsv" type="file" accept=".csv,text/csv">
+<p class="muted">Também é possível colar várias linhas no formato data;kWh (ex.: 01/12/2026;182,5). O sistema ignora ou pede confirmação para datas já existentes.</p>
+<textarea id="generationBulk" rows="5" placeholder="01/12/2026;182,5&#10;02/12/2026;196,2&#10;03/12/2026;205,0"></textarea>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="importGenerationText()">Importar lançamentos colados</button>
+<div class="good">A distribuição usa o percentual de alocação cadastrado em cada cliente vinculado à usina. A soma dos percentuais é exibida para conferência.</div>
+</div>
+<div class="card"><b>Resumo da usina</b>
+<label>Visualizar usina</label><select id="energyPlant" onchange="renderEnergy()"><option value="">Todas as usinas</option></select>
+<div id="energySummary" class="muted">Cadastre uma usina e registre a geração diária.</div></div>
+<div class="card"><b>Distribuição por cliente</b><p class="muted">Quanto da geração registrada corresponde a cada cliente e quanto está previsto para entrar como crédito.</p><div id="allocationList" class="empty">Nenhuma geração registrada.</div></div>
+
+<div class="card">
+  <div class="row"><b>Extrato individual do cliente</b><span class="pill">Visão mensal</span></div>
+  <p class="muted">Consulte a energia proporcional recebida, informe o consumo da competência e acompanhe o saldo projetado do cliente.</p>
+  <label>Cliente</label><select id="ledgerClient" onchange="renderClientLedger()"></select>
+  <label>Competência</label><input id="ledgerMonth" type="month" onchange="renderClientLedger()">
+  <label>Saldo inicial de créditos (kWh)</label><input id="ledgerOpening" type="number" min="0" step="0.01" placeholder="Saldo inicial do mês">
+  <label>Consumo/compensação do mês (kWh)</label><input id="ledgerConsumption" type="number" min="0" step="0.01" placeholder="Consumo a descontar">
+  <button class="primary" onclick="saveClientLedger()">Salvar fechamento mensal</button>
+  <div id="clientLedgerResult" class="empty">Selecione um cliente para visualizar o extrato.</div>
+</div>
+<div class="card"><b>Saldos informados pela Energisa</b><p class="muted">Atualize o saldo confirmado na fatura de cada cliente. Ele fica separado dos créditos gerados e ainda previstos.</p>
+<label>Cliente</label><select id="balanceClient"></select>
+<label>Saldo atual na fatura Energisa (kWh)</label><input id="balanceValue" type="number" min="0" step="0.01" placeholder="Ex.: 2400">
+<label>Competência da fatura</label><input id="balancePeriod" placeholder="Ex.: Dezembro/2026">
+<button class="primary" onclick="saveBalance()">Atualizar saldo Energisa</button><div id="balanceList" class="empty">Nenhum saldo cadastrado.</div></div>
+<div class="notice"><b>Como interpretar:</b> saldo Energisa é o crédito confirmado na última fatura; geração proporcional é o crédito previsto pelo histórico diário. O saldo projetado é uma estimativa interna e não substitui a informação oficial da concessionária.</div>
+</section>
+
+<section id="calc" class="hidden">
+<h2>Demonstrativo</h2><p class="muted">Registre uma simulação por cliente e competência. O cálculo é uma prévia comercial manual, ainda não uma apuração automática da fatura.</p>
+<div class="card">
+<label>Cliente</label><select id="calcClient" onchange="useClient()"><option value="">Selecione o cliente</option></select>
+<label>Competência</label><input id="period" value="Dezembro/2026">
+<label>Consumo informado (kWh)</label><input id="kwh" type="number" value="1000">
+<label>Valor de referência elegível ao desconto (R$)</label><input id="reference" type="number" step="0.01" value="1000">
+<label>Desconto contratado (%)</label><input id="discount" type="number" min="0" max="100" step="0.1" value="20">
+<label>Residual a pagar à Energisa (R$)</label><input id="residual" type="number" step="0.01" value="120">
+<label>Fatura Energisa (PDF) — anexo de referência</label><input id="billFile" type="file" accept="application/pdf">
+<button class="primary" onclick="calculate(true)">Calcular e salvar demonstrativo</button>
+<div class="good" id="fileInfo">Para importar e atualizar o saldo Energisa, use a ferramenta Importar fatura na aba Energia.</div>
+</div>
+<div class="result" id="result"><div class="muted">PRÉVIA DO DEMONSTRATIVO</div><div class="big" id="total">R$ 920,00</div>
+<div class="line"><span>Referência elegível</span><b id="rBase">R$ 1.000,00</b></div><div class="line"><span>Desconto aplicado</span><b id="rDiscount">20%</b></div><div class="line"><span>Economia estimada</span><b id="rSaving">R$ 200,00</b></div><div class="line"><span>Cobrança da gestão solar</span><b id="rCharge">R$ 800,00</b></div><div class="line"><span>Residual Energisa</span><b id="rResidual">R$ 120,00</b></div><div class="line"><span>Consumo</span><b id="rKwh">1.000 kWh</b></div></div>
+<div class="notice">O cálculo definitivo precisa separar componentes tarifários elegíveis e não elegíveis, créditos compensados, custo de disponibilidade, iluminação pública e demais cobranças. Não use esta simulação para faturamento real antes de validarmos a regra da sua operação.</div>
+<div class="card"><b>Histórico de demonstrativos</b><div id="statementList" class="empty">Nenhum demonstrativo salvo.</div></div>
+</section>
+<div class="foot">Gestão Solar Pro · Versão 8 · Identidade Hybrid</div>
+</main>
+<nav><button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Início</button><button data-page="plants" onclick="show('plants')"><span>☀</span>Usinas</button><button data-page="clients" onclick="show('clients')"><span>♙</span>Clientes</button><button data-page="energy" onclick="show('energy')"><span>⚡</span>Energia</button><button data-page="calc" onclick="show('calc')"><span>▤</span>Contas</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const load=(key,def)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??def}catch(e){return def}};
+let clients=load('gsp_clients',[]),plants=load('gsp_plants',[]),statements=load('gsp_statements',[]),generations=load('gsp_generations',[]),creditBalances=load('gsp_credit_balances',{}),clientLedgers=load('gsp_client_ledgers',{}),invoiceImports=load('gsp_invoice_imports',[]);
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function save(){localStorage.setItem('gsp_clients',JSON.stringify(clients));localStorage.setItem('gsp_plants',JSON.stringify(plants));localStorage.setItem('gsp_statements',JSON.stringify(statements));localStorage.setItem('gsp_generations',JSON.stringify(generations));localStorage.setItem('gsp_credit_balances',JSON.stringify(creditBalances));localStorage.setItem('gsp_client_ledgers',JSON.stringify(clientLedgers));localStorage.setItem('gsp_invoice_imports',JSON.stringify(invoiceImports));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHome(){
+ const today=new Date().toISOString().slice(0,10),month=today.slice(0,7);
+ const totalMonth=generations.filter(g=>String(g.date||'').slice(0,7)===month).reduce((a,g)=>a+Number(g.kwh||0),0);
+ const dailyDone=plants.length>0&&plants.every((p,i)=>generations.some(g=>Number(g.plantIndex)===i&&g.date===today));
+ const invoicesMonth=invoiceImports.filter(x=>x.month===month).length;
+ const configured=clients.filter(c=>String(c.uc||'').trim()&&Number(c.allocation)>0&&Number(c.discount)>=0&&c.plantIndex!==''&&c.plantIndex!==null).length;
+ const totalSteps=plants.length+clients.length;
+ const setupPct=totalSteps?Math.round((plants.length?1:0)*25+(clients.length?1:0)*25+(clients.length?configured/clients.length:0)*50):0;
+ const pct=Math.max(0,Math.min(100,setupPct));
+ const el=id=>document.getElementById(id);
+ if(!el('journeyProgress'))return;
+ el('homeClients').textContent=clients.length;
+ el('homePlants').textContent=plants.length;
+ el('homeMonthGeneration').textContent=totalMonth.toLocaleString('pt-BR',{maximumFractionDigits:0});
+ el('journeyProgress').style.width=pct+'%';
+ el('journeyPercent').textContent=pct+'%';
+ el('journeyLevel').textContent=pct>=100?'OPERAÇÃO ORGANIZADA':pct>=60?'ETAPA 2':'ETAPA 1';
+ el('journeyTitle').textContent=pct>=100?'Sua base está organizada!':pct>=60?'Sua operação está evoluindo':'Sua operação está começando';
+ el('journeyCaption').textContent=pct>=100?'Continue alimentando a geração e as faturas.': 'Complete os cadastros para deixar tudo pronto.';
+ const missions=[
+  {done:dailyDone,title:'Geração de hoje',desc:dailyDone?'Geração registrada para todas as usinas.':'Registre a geração diária das suas usinas.',icon:'⚡',page:'energy',action:dailyDone?'Conferir':'Registrar'},
+  {done:invoicesMonth>0,title:'Faturas do mês',desc:invoicesMonth?`${invoicesMonth} fatura(s) importada(s) nesta competência.`:'Importe uma fatura para atualizar os dados do cliente.',icon:'📄',page:'energy',action:invoicesMonth?'Ver faturas':'Importar'},
+  {done:clients.length>0&&configured===clients.length,title:'Cadastro dos clientes',desc:clients.length?`${configured} de ${clients.length} cadastro(s) com UC, usina e alocação.`:'Cadastre seu primeiro cliente e defina o rateio.',icon:'👥',page:'clients',action:clients.length?'Organizar':'Cadastrar'}
+ ];
+ el('missionList').innerHTML=missions.map(m=>`<div class="mission-card ${m.done?'done':''}"><div class="mission-icon">${m.done?'✓':m.icon}</div><div class="mission-copy"><b>${m.title}</b><span>${m.done?'Concluído · ':''}${m.desc}</span></div><button class="mission-action" onclick="show('${m.page}')">${m.done?'Abrir':m.action}</button></div>`).join('');
+}
+function render(){
+ $('statClients').textContent=clients.length;$('statPlants').textContent=plants.length;$('statStatements').textContent=statements.length;
+ $('plantList').innerHTML=plants.length?plants.map((p,i)=>`<div class="item"><div class="row"><strong>${esc(p.name)}</strong><button class="secondary" onclick="removePlant(${i})">Excluir</button></div><small>${esc(p.location||'Local não informado')} · ${p.power||0} kWp · média ${p.generation||0} kWh/mês</small></div>`).join(''):'<div class="empty">Nenhuma usina cadastrada.</div>';
+ const plantOptions='<option value="">Não vinculada</option>'+plants.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');$('cPlant').innerHTML=plantOptions;
+ $('clientList').innerHTML=clients.length?clients.map((c,i)=>`<div class="item"><div class="row"><strong>${esc(c.name)}</strong><span class="pill">${c.discount}% desconto</span></div><small>WhatsApp: ${esc(c.phone||'—')} · UC: ${esc(c.uc||'—')}<br>Usina: ${esc(c.plantName||'Não vinculada')} · Alocação: ${c.allocation||'—'}%</small><div style="margin-top:8px"><button class="secondary" onclick="editDiscount(${i})">Ajustar desconto</button> <button class="secondary" onclick="removeClient(${i})">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhum cliente cadastrado.</div>';
+ $('calcClient').innerHTML='<option value="">Selecione o cliente</option>'+clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+ $('gPlant').innerHTML='<option value="">Selecione a usina</option>'+plants.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ $('energyPlant').innerHTML='<option value="">Todas as usinas</option>'+plants.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ $('balanceClient').innerHTML='<option value="">Selecione o cliente</option>'+clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+ $('invoiceClient').innerHTML='<option value="">Selecione o cliente</option>'+clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+ $('ledgerClient').innerHTML='<option value="">Selecione o cliente</option>'+clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+ if(!$('ledgerMonth').value)$('ledgerMonth').value=new Date().toISOString().slice(0,7);
+ renderEnergy();
+ $('statementList').innerHTML=statements.length?[...statements].reverse().map((s,rev)=>{let i=statements.length-1-rev;return `<div class="item"><div class="row"><strong>${esc(s.clientName)}</strong><span class="pill">${esc(s.period)}</span></div><small>Cobrança solar: ${money(s.charge)} · Residual Energisa: ${money(s.residual)} · Total: ${money(s.total)}</small><div style="margin-top:7px"><button class="secondary" onclick="deleteStatement(${i})">Excluir registro</button></div></div>`}).join(''):'<div class="empty">Nenhum demonstrativo salvo.</div>';
+ renderHome();
+}
+function addPlant(){let name=$('pName').value.trim();if(!name){alert('Informe o nome da usina.');return}plants.push({name,location:$('pLocation').value.trim(),power:Number($('pPower').value)||0,generation:Number($('pGeneration').value)||0});$('pName').value=$('pLocation').value=$('pPower').value=$('pGeneration').value='';save();alert('Usina salva neste dispositivo.')}
+function removePlant(i){if(confirm('Excluir esta usina? O vínculo já gravado nos clientes não será apagado.')){plants.splice(i,1);save()}}
+function addClient(){let name=$('cName').value.trim(),d=Number($('cDiscount').value),pi=$('cPlant').value; if(!name){alert('Informe o nome do cliente.');return}if(!Number.isFinite(d)||d<0||d>100){alert('Desconto inválido.');return}let p=pi===''?null:plants[Number(pi)];clients.push({name,document:$('cDocument').value.trim(),phone:$('cPhone').value.trim(),uc:$('cUc').value.trim(),address:$('cAddress').value.trim(),tariff:$('cTariff').value,plantIndex:pi,plantName:p?.name||'',allocation:Number($('cAllocation').value)||0,discount:d});['cName','cDocument','cPhone','cUc','cAddress','cAllocation'].forEach(id=>$(id).value='');$('cDiscount').value='20';$('cTariff').value='';$('cPlant').value='';save();alert('Cliente salvo neste dispositivo.')}
+function editDiscount(i){let v=prompt('Novo desconto (%) para '+clients[i].name,clients[i].discount);if(v===null)return;let d=Number(v);if(!Number.isFinite(d)||d<0||d>100){alert('Desconto inválido.');return}clients[i].discount=d;save()}
+function removeClient(i){if(confirm('Excluir '+clients[i].name+' deste dispositivo?')){clients.splice(i,1);save()}}
+function useClient(){let i=$('calcClient').value;if(i!=='')$('discount').value=clients[Number(i)].discount}
+function calculate(saveIt=false){let base=Number($('reference').value)||0,d=Number($('discount').value)||0,res=Number($('residual').value)||0,kwh=Number($('kwh').value)||0;if(d<0||d>100){alert('Desconto deve ficar entre 0% e 100%.');return}let saving=base*d/100,charge=base-saving,total=charge+res;$('total').textContent=money(total);$('rBase').textContent=money(base);$('rDiscount').textContent=d+'%';$('rSaving').textContent=money(saving);$('rCharge').textContent=money(charge);$('rResidual').textContent=money(res);$('rKwh').textContent=kwh.toLocaleString('pt-BR')+' kWh';let f=$('billFile').files[0];$('fileInfo').textContent=f?'Arquivo selecionado como referência: '+f.name:'Nenhum PDF anexado.';if(saveIt){let ci=$('calcClient').value;if(ci===''){alert('Selecione um cliente para salvar o demonstrativo.');return}statements.push({clientName:clients[Number(ci)].name,period:$('period').value,base,discount:d,saving,charge,residual:res,kwh,total,billName:f?.name||'' ,createdAt:new Date().toISOString()});save();alert('Demonstrativo salvo no histórico local.')}} 
+function deleteStatement(i){if(confirm('Excluir este demonstrativo do histórico?')){statements.splice(i,1);save()}}
+function exportBackup(){let data={app:'Gestão Solar Pro',version:6,exportedAt:new Date().toISOString(),clients,plants,statements,generations,creditBalances,clientLedgers,invoiceImports};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gestao-solar-pro-backup.json';a.click();URL.revokeObjectURL(url)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.clients)||!Array.isArray(d.plants)||!Array.isArray(d.statements))throw Error();if(!confirm('Restaurar backup? Os dados atuais serão substituídos.'))return;clients=d.clients;plants=d.plants;statements=d.statements;generations=Array.isArray(d.generations)?d.generations:[];creditBalances=d.creditBalances||{};clientLedgers=d.clientLedgers||{};invoiceImports=Array.isArray(d.invoiceImports)?d.invoiceImports:[];save();alert('Backup restaurado.')}catch(err){alert('Arquivo de backup inválido.')}};r.readAsText(f);e.target.value=''}
+function show(id){['home','plants','clients','energy','calc'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='calc')calculate();if(id==='energy')renderEnergy();render();window.scrollTo(0,0)}
+
+function normalizeDateBR(value){
+ let v=String(value||'').trim();
+ if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+ let m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+ if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ return '';
+}
+function parseLocalNumber(v){
+ let s=String(v??'').trim().replace(/[^\d,.-]/g,'');
+ if(!s)return NaN;
+ if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ else if(s.includes(','))s=s.replace(',','.');
+ return Number(s);
+}
+function addGeneration(){
+ let pi=$('gPlant').value,date=$('gDate').value,kwh=Number($('gKwh').value);
+ if(pi===''||!date||!Number.isFinite(kwh)||kwh<=0){alert('Selecione a usina, informe a data e uma geração maior que zero.');return}
+ let existing=generations.find(g=>g.plantIndex===Number(pi)&&g.date===date);
+ if(existing){if(!confirm(`Já existe geração de ${existing.kwh} kWh em ${date}. Deseja substituir pelo valor ${kwh} kWh?`))return;existing.kwh=kwh;}
+ else generations.push({plantIndex:Number(pi),plantName:plants[Number(pi)].name,date,kwh,source:'manual'});
+ $('gKwh').value='';save();$('energyPlant').value=pi;renderEnergy();alert('Geração registrada. Rateios e projeções recalculados.');
+}
+function importGenerationRows(rows,pi){
+ const parsed=[],bad=[];
+ rows.forEach((r,i)=>{
+  const date=normalizeDateBR(r.date),kwh=parseLocalNumber(r.kwh);
+  if(!date||!Number.isFinite(kwh)||kwh<=0)bad.push(i+1);
+  else parsed.push({date,kwh});
+ });
+ if(!parsed.length){alert('Não encontrei linhas válidas. Use data;kWh, por exemplo 01/12/2026;182,5.');return}
+ const duplicates=parsed.filter(r=>generations.some(g=>g.plantIndex===Number(pi)&&g.date===r.date));
+ if(duplicates.length&&!confirm(`${duplicates.length} data(s) já têm lançamento. Os valores importados substituirão os existentes. Continuar?`))return;
+ let added=0,updated=0;
+ parsed.forEach(r=>{
+  const old=generations.find(g=>g.plantIndex===Number(pi)&&g.date===r.date);
+  if(old){old.kwh=r.kwh;old.source='importacao-lote';updated++}
+  else{generations.push({plantIndex:Number(pi),plantName:plants[Number(pi)].name,date:r.date,kwh:r.kwh,source:'importacao-lote'});added++}
+ });
+ save();$('energyPlant').value=String(pi);renderEnergy();
+ alert(`Importação concluída: ${added} novo(s) dia(s), ${updated} atualização(ões).${bad.length?` ${bad.length} linha(s) ignorada(s) por formato ou valor inválido.`:''}`);
+}
+function importGenerationText(){
+ const pi=$('gPlant').value,raw=$('generationBulk').value.trim();
+ if(pi===''||!raw){alert('Selecione a usina e cole os lançamentos.');return}
+ const rows=raw.split(/\r?\n/).map(line=>{
+  const parts=line.trim().split(/[;,\t]/);
+  return {date:parts[0],kwh:parts.slice(1).join(',')};
+ }).filter(x=>x.date&&x.kwh);
+ importGenerationRows(rows,pi);
+}
+function importGenerationCsv(event){
+ const file=event.target.files?.[0],pi=$('gPlant').value;
+ if(!file)return;
+ if(pi===''){alert('Selecione a usina antes de importar o CSV.');event.target.value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const lines=String(reader.result||'').replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
+  const rows=lines.slice(1).map(line=>{
+   const cols=line.split(/[;\t]/);
+   if(cols.length<2) return {date:'',kwh:''};
+   return {date:cols[0].replace(/^"|"$/g,''),kwh:cols[1].replace(/^"|"$/g,'')};
+  });
+  importGenerationRows(rows,pi);event.target.value='';
+ };
+ reader.readAsText(file,'utf-8');
+}
+function renderEnergy(){
+ if(!$('energySummary'))return;
+ let filter=$('energyPlant').value, rows=generations.filter(g=>filter===''||String(g.plantIndex)===filter);
+ let total=rows.reduce((a,g)=>a+Number(g.kwh||0),0), last=rows.length?[...rows].sort((a,b)=>b.date.localeCompare(a.date))[0]:null;
+ let clientsFor=clients.filter(c=>filter===''||String(c.plantIndex)===filter);
+ let pct=clientsFor.reduce((a,c)=>a+Number(c.allocation||0),0);
+ $('energySummary').innerHTML=`<div class="stats" style="margin-top:12px"><div class="stat" style="background:#e8f3e9;color:#124B36"><small style="color:#53645a">Geração lançada</small><b>${total.toLocaleString('pt-BR',{maximumFractionDigits:2})}</b><small style="color:#53645a">kWh no histórico</small></div><div class="stat" style="background:#e8f3e9;color:#124B36"><small style="color:#53645a">Último dia</small><b>${last?Number(last.kwh).toLocaleString('pt-BR',{maximumFractionDigits:2}):'—'}</b><small style="color:#53645a">${last?esc(last.date):'Sem registro'}</small></div><div class="stat" style="background:${Math.abs(pct-100)<0.01?'#DDF3D9':'#FFF0C2'};color:#124B36"><small style="color:#53645a">Alocação</small><b>${pct.toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b><small style="color:#53645a">${Math.abs(pct-100)<0.01?'Fecha 100%':pct<100?'Faltam '+(100-pct).toFixed(1)+'%':'Passou '+(pct-100).toFixed(1)+'%'}</small></div></div>`;
+ $('allocationList').innerHTML=clientsFor.length?clientsFor.map(c=>{
+  let share=Number(c.allocation||0),generated=total*share/100,base=Number(creditBalances[c.name]?.kwh||0);
+  return `<div class="item"><div class="row"><strong>${esc(c.name)}</strong><span class="pill">${share}% da usina</span></div><small>Crédito proporcional da geração registrada: <b>${generated.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b><br>Saldo Energisa informado: ${base.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh<br>Saldo projetado (saldo + geração registrada): <b>${(base+generated).toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></small></div>`
+ }).join(''):'<div class="empty">Cadastre clientes vinculados à usina para visualizar a distribuição.</div>';
+ $('balanceList').innerHTML=clients.length?clients.map(c=>{let b=creditBalances[c.name];return `<div class="item"><div class="row"><strong>${esc(c.name)}</strong><span class="pill">${b?Number(b.kwh).toLocaleString('pt-BR')+' kWh':'Sem saldo'}</span></div><small>${b?'Última fatura: '+esc(b.period||'Não informada'):'Informe o saldo da fatura acima.'}</small></div>`}).join(''):'<div class="empty">Cadastre clientes primeiro.</div>';
+ renderClientLedger();
+}
+
+function monthKey(date){return String(date||'').slice(0,7)}
+function renderClientLedger(){
+ if(!$('clientLedgerResult'))return;
+ let ci=$('ledgerClient').value, month=$('ledgerMonth').value;
+ if(ci===''||!month){$('clientLedgerResult').innerHTML='<div class="empty">Selecione um cliente e uma competência.</div>';return}
+ let c=clients[Number(ci)], plantIndex=String(c.plantIndex??''), daily=generations.filter(g=>String(g.plantIndex)===plantIndex&&monthKey(g.date)===month);
+ let generated=daily.reduce((sum,g)=>sum+Number(g.kwh||0)*Number(c.allocation||0)/100,0);
+ let key=c.name+'::'+month, saved=clientLedgers[key]||{};
+ let official=creditBalances[c.name];
+ if($('ledgerOpening') && $('ledgerOpening').dataset.loaded!==key){
+   $('ledgerOpening').value=saved.opening!==undefined?saved.opening:(official?official.kwh:0);
+   $('ledgerConsumption').value=saved.consumption!==undefined?saved.consumption:(saved.actualConsumption!==undefined?saved.actualConsumption:'');
+   $('ledgerOpening').dataset.loaded=key;
+ }
+ let opening=Number($('ledgerOpening').value)||0, consumption=Number($('ledgerConsumption').value)||0, projected=opening+generated-consumption;
+ let actualClosing=saved.actualClosing!==undefined?Number(saved.actualClosing):null;
+ let actualCompensated=saved.actualCompensated!==undefined?Number(saved.actualCompensated):null;
+ let actualConsumption=saved.actualConsumption!==undefined?Number(saved.actualConsumption):null;
+ let days=daily.length?daily.sort((a,b)=>a.date.localeCompare(b.date)).map(g=>`<div class="line"><span>${esc(g.date)}</span><b>${Number(g.kwh).toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh → ${(Number(g.kwh)*Number(c.allocation||0)/100).toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div>`).join(''):'<div class="muted">Nenhuma geração lançada nesta competência.</div>';
+ $('clientLedgerResult').innerHTML=`<div class="result"><div class="muted">EXTRATO · ${esc(c.name)} · ${esc(month)}</div><div class="line"><span>Alocação contratada</span><b>${Number(c.allocation||0)}%</b></div><div class="line"><span>Saldo inicial informado</span><b>${opening.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div><div class="line"><span>Créditos proporcionais gerados no mês</span><b>+ ${generated.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div><div class="line"><span>Consumo/compensação informado</span><b>− ${consumption.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div><div class="line"><span>Saldo projetado pelo controle diário</span><b>${projected.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div>${actualCompensated!==null?`<div class="line"><span>Créditos compensados na fatura</span><b>${actualCompensated.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div>`:''}${actualConsumption!==null?`<div class="line"><span>Consumo medido na fatura</span><b>${actualConsumption.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div>`:''}${actualClosing!==null?`<div class="line"><span>Saldo final confirmado na fatura</span><b>${actualClosing.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh</b></div>`:''}<div class="line"><span>Último saldo confirmado Energisa</span><b>${official?Number(official.kwh).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kWh':'Não informado'}</b></div></div><div class="card" style="margin-top:12px"><b>Geração diária rateada</b>${days}</div><div class="notice">O saldo projetado é uma estimativa de controle interno. Para fechar o saldo real, é necessário comparar com os créditos e o consumo efetivamente reconhecidos na fatura Energisa.</div>`;
+}
+function saveClientLedger(){
+ let ci=$('ledgerClient').value,month=$('ledgerMonth').value;
+ if(ci===''||!month){alert('Selecione o cliente e a competência.');return}
+ let opening=Number($('ledgerOpening').value),consumption=Number($('ledgerConsumption').value);
+ if(!Number.isFinite(opening)||opening<0||!Number.isFinite(consumption)||consumption<0){alert('Informe valores válidos e não negativos.');return}
+ let c=clients[Number(ci)],key=c.name+'::'+month;
+ clientLedgers[key]={opening,consumption,updatedAt:new Date().toISOString()};
+ $('ledgerOpening').dataset.loaded=key;save();renderClientLedger();alert('Fechamento mensal salvo no dispositivo.');
+}
+
+
+let pendingInvoice=null;
+function parsePtOrUsNumber(raw, integerThousands=false){
+ if(raw===null||raw===undefined)return null;
+ let s=String(raw).replace(/[^\d,.-]/g,'');
+ if(!s)return null;
+ if(integerThousands && /^[\d]{1,3}([.,]\d{3})+$/.test(s))return Number(s.replace(/[.,]/g,''));
+ if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ else if(s.includes(',')){const tail=s.split(',').pop();s=tail.length===3?s.replace(/,/g,''):s.replace(',','.')}
+ else if(s.includes('.')){const tail=s.split('.').pop();if(tail.length===3)s=s.replace(/\./g,'')}
+ const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function firstMatch(text,patterns,group=1){
+ for(const re of patterns){const m=text.match(re);if(m&&m[group])return m[group]}
+ return null;
+}
+function parseBillText(text){
+ const t=text.replace(/\s+/g,' ').trim();
+ const balanceRaw=firstMatch(t,[
+  /Saldo\s+Acumulado\s*:?\s*([\d.,]+)/i,
+  /Saldo\s+de\s+Cr[eé]ditos?\s*:?\s*([\d.,]+)/i,
+  /Cr[eé]ditos?\s+acumulados?\s*:?\s*([\d.,]+)/i
+ ]);
+ const consumptionRaw=firstMatch(t,[
+  /Consumo\s+em\s+kWh\s*KWH\s*([\d.,]+)/i,
+  /Energia\s+El[eé]trica\s+KWH\s*([\d.,]+)/i,
+  /Consumo\s+Ativo\s+Total[^]*?KWH\s*([\d.,]+)/i
+ ]);
+ const ucRaw=firstMatch(t,[
+  /N[uú]mero\s+da\s+UC\s*:?\s*([\d.\-/]+)/i,
+  /Unidade\s+Consumidora\s*:?\s*([\d.\-/]+)/i,
+  /\bUC\s*:?\s*([\d.\-/]{5,})/i
+ ]);
+ const dueMatch=t.match(/(Janeiro|Fevereiro|Março|Marco|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro)\s*\/\s*(20\d{2})\s+(\d{2}\/\d{2}\/\d{4})\s+R\$\s*([\d.,]+)/i);
+ const monthMap={janeiro:'01',fevereiro:'02','março':'03',marco:'03',abril:'04',maio:'05',junho:'06',julho:'07',agosto:'08',setembro:'09',outubro:'10',novembro:'11',dezembro:'12'};
+ const periodMatch=dueMatch||t.match(/\b(0?[1-9]|1[0-2])\/(20\d{2})\b/);
+ let period=dueMatch?dueMatch[1]+'/'+dueMatch[2]:periodMatch?(periodMatch[1]+'/'+periodMatch[2]):'';
+ let month=dueMatch?dueMatch[2]+'-'+monthMap[dueMatch[1].toLocaleLowerCase('pt-BR')]:periodMatch?periodMatch[2]+'-'+String(periodMatch[1]).padStart(2,'0'):'';
+ const injectionMatches=[...t.matchAll(/Energia\s+Atv\s+Injetada[^]*?KWH\s+([\d.,]+)/gi)];
+ const compensationMatches=[...t.matchAll(/Energia\s+Atv\s+Compensada[^]*?KWH\s+([\d.,]+)/gi)];
+ const injectionLines=injectionMatches.map(m=>parsePtOrUsNumber(m[1])).filter(Number.isFinite);
+ const compensatedLines=compensationMatches.map(m=>parsePtOrUsNumber(m[1])).filter(Number.isFinite);
+ const residualRaw=firstMatch(t,[
+  /(?:Saldo\s+devedor|Valor\s+total\s+a\s+pagar|Total\s+a\s+pagar|Total\s+da\s+fatura)\s*:?\s*R?\$?\s*([\d.,]+)/i
+ ]);
+ const billTotal=dueMatch?parsePtOrUsNumber(dueMatch[4]):parsePtOrUsNumber(residualRaw);
+ return {
+  balance:parsePtOrUsNumber(balanceRaw,true),
+  consumption:parsePtOrUsNumber(consumptionRaw),
+  compensated:compensatedLines.length?compensatedLines.reduce((a,b)=>a+b,0):null,
+  injected:injectionLines.length?injectionLines.reduce((a,b)=>a+b,0):null,
+  injectionLines,compensationLines:compensatedLines,
+  period,month,dueDate:dueMatch?dueMatch[3]:'',
+  billTotal,uc:ucRaw?ucRaw.replace(/\D/g,''):'',
+  textLength:t.length
+ };
+}
+function matchInvoiceClient(parsed,selectedIndex){
+ if(parsed.uc){
+  const matches=clients.map((c,i)=>({c,i})).filter(x=>String(x.c.uc||'').replace(/\D/g,'')===parsed.uc);
+  if(matches.length===1)return matches[0].i;
+ }
+ return selectedIndex===''?null:Number(selectedIndex);
+}
+async function autoAnalyzeInvoice(){
+ const file=$('invoiceFile').files[0];
+ if(!file)return;
+ $('invoicePreview').textContent='PDF selecionado. Iniciando leitura automática...';
+ await analyzeInvoice();
+}
+async function analyzeInvoice(){
+ const file=$('invoiceFile').files[0],selected=$('invoiceClient').value;
+ if(!file){alert('Escolha a fatura PDF.');return}
+ if(!window.pdfjsLib){$('invoicePreview').innerHTML='<div class="notice">O leitor PDF não carregou. Conecte-se à internet e recarregue o aplicativo.</div>';return}
+ try{
+  $('invoicePreview').textContent='Lendo todas as páginas da fatura...';
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data=new Uint8Array(await file.arrayBuffer()),pdf=await window.pdfjsLib.getDocument({data}).promise;
+  let all='';
+  for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent();all+=' '+content.items.map(x=>x.str).join(' ')}
+  const parsed=parseBillText(all),clientIndex=matchInvoiceClient(parsed,selected);
+  if(clientIndex===null||!clients[clientIndex]){
+   pendingInvoice=null;$('applyInvoiceBtn').style.display='none';
+   $('invoicePreview').innerHTML='<div class="notice">Não consegui associar esta fatura a um cliente. Selecione o cliente manualmente ou confira se a UC está cadastrada corretamente.</div>';return;
+  }
+  if(parsed.balance===null&&parsed.consumption===null){
+   pendingInvoice=null;$('applyInvoiceBtn').style.display='none';
+   $('invoicePreview').innerHTML='<div class="notice">Não encontrei campos essenciais com segurança. Nenhum dado foi alterado. A fatura pode ser escaneada ou usar outro layout.</div>';return;
+  }
+  const c=clients[clientIndex],ucMismatch=!!(parsed.uc&&c.uc&&parsed.uc!==String(c.uc).replace(/\D/g,''));
+  pendingInvoice={...parsed,clientIndex,clientName:c.name,fileName:file.name,importedAt:new Date().toISOString(),ucMismatch};
+  $('invoiceClient').value=String(clientIndex);
+  const fields=[
+   ['Cliente identificado',c.name],['UC lida',parsed.uc||'Não identificada'],
+   ['Competência',parsed.period||'Não identificada'],
+   ['Consumo',parsed.consumption===null?'Não identificado':parsed.consumption.toLocaleString('pt-BR')+' kWh'],
+   ['Energia injetada',parsed.injected===null?'Não identificada':parsed.injected.toLocaleString('pt-BR')+' kWh'],
+   ['Energia compensada',parsed.compensated===null?'Não identificada':parsed.compensated.toLocaleString('pt-BR')+' kWh'],
+   ['Saldo acumulado Energisa',parsed.balance===null?'Não identificado':parsed.balance.toLocaleString('pt-BR')+' kWh'],
+   ['Total/residual da fatura',parsed.billTotal===null?'Não identificado':money(parsed.billTotal)],
+   ['Vencimento',parsed.dueDate||'Não identificado']
+  ];
+  const duplicate=parsed.month&&invoiceImports.some(x=>x.month===parsed.month&&x.uc===parsed.uc&&x.clientName===c.name);
+  $('invoicePreview').innerHTML='<div class="good"><b>Leitura concluída. Confira os dados antes de gravar.</b></div>'+fields.map(x=>`<div class="line" style="color:var(--ink)"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')+(ucMismatch?'<div class="notice">Atenção: a UC lida não coincide com a UC cadastrada. A confirmação ficará bloqueada até você corrigir a associação.</div>':'')+(duplicate?'<div class="notice">Já existe uma importação para este cliente e competência. Ao confirmar, o saldo será atualizado com os dados desta leitura, sem criar um segundo lançamento mensal.</div>':'');
+  $('applyInvoiceBtn').style.display=ucMismatch?'none':'block';
+ }catch(err){
+  console.error(err);pendingInvoice=null;$('applyInvoiceBtn').style.display='none';
+  $('invoicePreview').innerHTML='<div class="notice">Não foi possível ler esse PDF. Verifique se é uma fatura original com texto selecionável.</div>';
+ }
+}
+function applyInvoice(){
+ if(!pendingInvoice)return;
+ const p=pendingInvoice,c=clients[p.clientIndex];
+ if(p.ucMismatch){alert('A UC da fatura não corresponde ao cadastro. Corrija a UC ou escolha o cliente correto.');return}
+ const month=p.month||new Date().toISOString().slice(0,7),key=c.name+'::'+month;
+ const duplicateIndex=(p.month&&p.uc)?invoiceImports.findIndex(x=>x.month===p.month&&x.uc===p.uc&&x.clientName===c.name):-1;
+ if(duplicateIndex>=0&&!confirm('Esta fatura já foi importada. Deseja atualizar os dados existentes com esta nova leitura?'))return;
+ if(p.balance!==null)creditBalances[c.name]={kwh:p.balance,period:p.period,updatedAt:new Date().toISOString(),source:'PDF Energisa',fileName:p.fileName,consumption:p.consumption,compensated:p.compensated,injected:p.injected,billTotal:p.billTotal,dueDate:p.dueDate};
+ const old=clientLedgers[key]||{};
+ clientLedgers[key]={...old,actualClosing:p.balance??old.actualClosing,actualConsumption:p.consumption??old.actualConsumption,actualCompensated:p.compensated??old.actualCompensated,actualInjected:p.injected??old.actualInjected,billTotal:p.billTotal??old.billTotal,dueDate:p.dueDate||old.dueDate,invoiceFileName:p.fileName,importedAt:new Date().toISOString()};
+ if(duplicateIndex>=0)invoiceImports[duplicateIndex]={...p};else invoiceImports.push({...p});
+ save();$('ledgerClient').value=String(p.clientIndex);$('ledgerMonth').value=month;$('ledgerOpening').dataset.loaded='';renderClientLedger();
+ $('kwh').value=p.consumption??$('kwh').value;
+ $('discount').value=c.discount??$('discount').value;
+ 
+ $('calcClient').value=String(p.clientIndex);
+ $('period').value=p.period||$('period').value;
+ $('invoicePreview').innerHTML='<div class="good"><b>Fatura conciliada.</b> Cadastro, saldo confirmado e extrato foram atualizados. O consumo e o desconto também foram carregados no demonstrativo.</div>';
+ $('applyInvoiceBtn').style.display='none';pendingInvoice=null;
+}
+function saveBalance(){
+ let i=$('balanceClient').value,kwh=Number($('balanceValue').value);
+ if(i===''||!Number.isFinite(kwh)||kwh<0){alert('Selecione o cliente e informe um saldo válido.');return}
+ let c=clients[Number(i)];creditBalances[c.name]={kwh,period:$('balancePeriod').value,updatedAt:new Date().toISOString()};
+ save();renderEnergy();alert('Saldo Energisa atualizado. O saldo oficial fica separado da geração prevista.');
+}
+
+if($('gDate'))$('gDate').value=new Date().toISOString().slice(0,10);
+if($('generationCsv'))$('generationCsv').addEventListener('change',importGenerationCsv);
+render();calculate();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
