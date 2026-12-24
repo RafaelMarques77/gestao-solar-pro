@@ -1,0 +1,15 @@
+{
+  "name": "Gestão Solar Pro",
+  "short_name": "Solar Pro",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ec",
+  "theme_color": "#103d2d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
